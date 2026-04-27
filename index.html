@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Présentation : L'Analyse d'Instagram</title>
+    <style>
+        :root {
+            --insta-gradient: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);
+            --bg: #050505;
+            --card-bg: #111111;
+            --accent: #bc1888;
+            --text: #ffffff;
+        }
+
+        * { box-sizing: border-box; }
+        body {
+            background-color: var(--bg); color: var(--text);
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            margin: 0; height: 100vh; overflow: hidden;
+            display: flex; flex-direction: column;
+        }
+
+        #progress-container { width: 100%; height: 5px; background: #222; }
+        #progress-bar { width: 9%; height: 100%; background: var(--insta-gradient); transition: 0.3s; }
+
+        header {
+            padding: 0.8rem 1.5rem; background: #000; border-bottom: 1px solid #222;
+            display: flex; justify-content: center; align-items: center;
+        }
+
+        #viewport {
+            flex-grow: 1; position: relative; display: flex;
+            justify-content: center; align-items: center; padding: 15px;
+        }
+
+        .slide {
+            position: absolute; width: 95%; max-width: 1100px;
+            background: var(--card-bg); border-radius: 25px; padding: 30px;
+            border: 1px solid #333; opacity: 0; visibility: hidden;
+            transform: translateY(20px); transition: all 0.5s ease;
+            max-height: 85vh; overflow-y: auto;
+        }
+
+        .slide.active { opacity: 1; visibility: visible; transform: translateY(0); }
+
+        h1 { font-size: 2.5rem; background: var(--insta-gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin: 0 0 15px 0; text-transform: uppercase; text-align: center; }
+        h2 { font-size: 1.8rem; color: #fff; border-left: 6px solid var(--accent); padding-left: 15px; margin-bottom: 15px; text-transform: uppercase; }
+        p { font-size: 1.1rem; line-height: 1.5; color: #ccc; margin-bottom: 12px; }
+
+        .intro-slide { text-align: center; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+        .intro-logo {
+            width: 100px; height: 100px; background: var(--insta-gradient);
+            border-radius: 25px; display: flex; align-items: center; justify-content: center;
+            font-size: 4rem; color: #fff; margin-bottom: 20px;
+            box-shadow: 0 10px 30px rgba(188, 24, 136, 0.3);
+        }
+        .credits-list { margin-top: 30px; border-top: 1px solid #333; padding-top: 15px; width: 90%; }
+        .credits-list h3 { color: #888; text-transform: uppercase; letter-spacing: 2px; font-size: 0.9rem; }
+        .credits-list ul { list-style: none; padding: 0; font-weight: bold; font-size: 1rem; color: #fff; line-height: 1.8; }
+
+        .btn-box {
+            background: #222; color: #fff; padding: 10px 20px; border-radius: 12px;
+            cursor: pointer; display: inline-block; margin: 8px 4px;
+            border: 1px solid #444; font-weight: bold; transition: 0.3s; font-size: 0.9rem;
+            touch-action: manipulation;
+        }
+        .btn-box:hover { border-color: var(--accent); background: #2a2a2a; }
+
+        .hidden-content {
+            display: none; background: #000; padding: 15px; border-radius: 15px;
+            margin-top: 12px; border: 1px solid var(--accent); animation: fadeIn 0.4s;
+        }
+
+        .img-display { 
+            width: 100%; max-width: 280px; border-radius: 15px; 
+            margin: 10px auto; display: block; border: 1px solid #444;
+        }
+
+        footer {
+            padding: 1rem 1.5rem; background: #000; border-top: 1px solid #222;
+            display: flex; justify-content: space-between; align-items: center;
+            position: relative;
+        }
+
+        #slide-count { position: absolute; left: 50%; transform: translateX(-50%); font-weight: 900; font-size: 1.1rem; color: #fff; font-family: monospace; }
+        .nav-btn { background: var(--insta-gradient); color: #fff; border: none; padding: 10px 25px; border-radius: 10px; font-weight: bold; cursor: pointer; touch-action: manipulation; }
+        .nav-btn:disabled { opacity: 0.3; }
+
+        /* MOBILE ADJUSTMENTS */
+        @media (max-width: 600px) {
+            h1 { font-size: 2rem; }
+            h2 { font-size: 1.4rem; }
+            p { font-size: 1rem; }
+            .slide { padding: 20px; width: 92%; }
+            .nav-btn { padding: 8px 18px; font-size: 0.8rem; }
+            #slide-count { font-size: 0.9rem; }
+            header div { font-size: 0.75rem; }
+        }
+
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    </style>
+</head>
+<body>
+
+    <div id="progress-container"><div id="progress-bar"></div></div>
+
+    <header>
+        <div style="font-weight:900; letter-spacing: 2px; color: var(--accent); text-transform: uppercase;">Analyse Stratégique</div>
+    </header>
+
+    <main id="viewport">
+        <div class="slide active intro-slide">
+            <div class="intro-logo">📸</div>
+            <h1>INSTAGRAM</h1>
+            <p style="font-size:1.2rem; color:#fff;">L'Empire de l'Image</p>
+            <div class="credits-list">
+                <h3>Réalisé par :</h3>
+                <ul>
+                    <li>Nabil Ousseily</li>
+                    <li>Rami el Aro</li>
+                    <li>Peter Haydamous</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="slide">
+            <h2>L'Origine : Le Projet Burbn</h2>
+            <p>Avant d'être le géant actuel, l'app s'appelait <strong>Burbn</strong>. C'était un service complexe pour partager sa position géographique.</p>
+            <p><strong>Le Pivot :</strong> Les fondateurs ont remarqué que les utilisateurs ignoraient tout sauf les filtres photo. Ils ont épuré le projet pour créer Instagram.</p>
+        </div>
+
+        <div class="slide">
+            <h2>Les Visionnaires</h2>
+            <p>Le succès repose sur ce duo de l'Université de Stanford :</p>
+            <ul>
+                <li><strong>Kevin Systrom :</strong> Le visionnaire du design, créateur du format carré et des filtres.</li>
+                <li><strong>Mike Krieger :</strong> L'ingénieur derrière l'infrastructure technique.</li>
+            </ul>
+        </div>
+
+        <div class="slide">
+            <h2>Le Succès Foudroyant</h2>
+            <p>Lancement : 6 octobre 2010. Le résultat est historique :</p>
+            <p><strong>25 000 inscriptions</strong> en seulement 24 heures.</p>
+            <div class="btn-box" onclick="toggle('s4')">Pourquoi un tel succès ?</div>
+            <div id="s4" class="hidden-content">
+                À l'époque, les photos sur mobile étaient de mauvaise qualité. Les filtres Instagram permettaient de transformer instantanément une photo banale en image artistique.
+            </div>
+        </div>
+
+        <div class="slide">
+            <h2>Acquisition par Facebook</h2>
+            <p>En 2012, Mark Zuckerberg rachète la plateforme pour <strong>1 milliard de dollars</strong>.</p>
+            <p>À l'époque, l'entreprise ne comptait que <strong>13 employés</strong>. C'était un pari stratégique massif sur l'avenir de la communication visuelle mobile.</p>
+        </div>
+
+        <div class="slide">
+            <h2>La Première Publication</h2>
+            <p>Ce cliché a été publié par Kevin Systrom en juillet 2010 lors des phases de test.</p>
+            <div class="btn-box" onclick="toggle('s6')">📷 Voir le cliché historique</div>
+            <div id="s6" class="hidden-content">
+                <img src="dog.jpg" class="img-display" alt="First Dog">
+                <p style="text-align:center; color:#888; font-size: 0.9rem;">Lieu : Mexique. Sujet : Un chien près d'un stand de tacos.</p>
+            </div>
+        </div>
+
+        <div class="slide">
+            <h2>Le Secret de l'Algorithme</h2>
+            <p>Instagram utilise 3 critères principaux pour classer votre flux :</p>
+            <ul>
+                <li><strong>Intérêt :</strong> Prédit ce qui vous importe via vos likes passés.</li>
+                <li><strong>Relations :</strong> Priorise les comptes avec lesquels vous interagissez le plus.</li>
+                <li><strong>Récence :</strong> Met en avant les publications les plus fraîches.</li>
+            </ul>
+        </div>
+
+        <div class="slide">
+            <h2>Qui sont les utilisateurs ?</h2>
+            <p>Instagram est aujourd'hui dominé par une audience jeune et engagée :</p>
+            <ul>
+                <li><strong>Âges :</strong> Plus de 60% ont entre 18 et 34 ans.</li>
+                <li><strong>Genres :</strong> Environ 51% d'hommes et 49% de femmes.</li>
+                <li><strong>Engagement :</strong> 90% des utilisateurs suivent au moins une marque.</li>
+            </ul>
+        </div>
+
+        <div class="slide">
+            <h2>Le Modèle Publicitaire</h2>
+            <p>Instagram gagne de l'argent via la <strong>publicité ciblée</strong>.</p>
+            <div class="btn-box" onclick="toggle('s9')">C'est quoi le "Ciblage" ?</div>
+            <div id="s9" class="hidden-content">
+                L'application utilise vos données (recherches, likes, âge) pour montrer des publicités spécifiques. Cela rapporte environ <strong>70 milliards de dollars</strong> par an à Meta.
+            </div>
+        </div>
+
+        <div class="slide">
+            <h2>Évolution Visuelle</h2>
+            <p>Le passage du skéuomorphisme au flat design :</p>
+            <div style="display: flex; gap: 5px; justify-content: center; flex-wrap: wrap;">
+                <div class="btn-box" onclick="toggle('vProto')">Proto</div>
+                <div class="btn-box" onclick="toggle('vOfficial')">Lancement</div>
+                <div class="btn-box" onclick="toggle('v2011')">2011</div>
+                <div class="btn-box" onclick="toggle('v2016')">Actuel</div>
+            </div>
+            
+            <div id="vProto" class="hidden-content">
+                <img src="v1.jpg" class="img-display" alt="Prototype">
+                <p style="text-align:center; font-size: 0.9rem;">2010 : Le tout premier prototype.</p>
+            </div>
+            <div id="vOfficial" class="hidden-content">
+                <img src="v2.jpg" class="img-display" alt="Official">
+                <p style="text-align:center; font-size: 0.9rem;">Octobre 2010 : Logo de lancement.</p>
+            </div>
+            <div id="v2011" class="hidden-content">
+                <img src="2011.jpg" class="img-display" alt="Logo 2011">
+                <p style="text-align:center; font-size: 0.9rem;">2011 : L'icône Polaroïd iconique.</p>
+            </div>
+            <div id="v2016" class="hidden-content">
+                <img src="now.avif" class="img-display" alt="Logo Now">
+                <p style="text-align:center; font-size: 0.9rem;">Depuis 2016 : Flat Design.</p>
+            </div>
+        </div>
+
+        <div class="slide">
+            <h1>Conclusion</h1>
+            <p>Instagram a révolutionné notre communication... et créé une armée de gens qui prennent leur brunch en photo pendant 20 minutes avant de manger froid.</p>
+            <p>D'une simple application de filtres, elle est devenue un moteur économique mondial et l'outil n°1 pour scroller des vidéos de chats à 3h du matin.</p>
+            <div class="btn-box" style="background: var(--insta-gradient); border:none; margin-top:20px; font-size: 1rem; width: 100%; text-align: center;">🔥 MERCI POUR VOTRE ÉCOUTE !</div>
+        </div>
+    </main>
+
+    <footer>
+        <button class="nav-btn" id="prev" disabled>RETOUR</button>
+        <div id="slide-count">1 / 11</div>
+        <button class="nav-btn" id="next">SUIVANT</button>
+    </footer>
+
+    <script>
+        const slides = document.querySelectorAll('.slide');
+        const prevBtn = document.getElementById('prev');
+        const nextBtn = document.getElementById('next');
+        const countTxt = document.getElementById('slide-count');
+        const bar = document.getElementById('progress-bar');
+        let index = 0;
+
+        function update() {
+            slides.forEach((s, i) => s.classList.toggle('active', i === index));
+            countTxt.innerText = (index + 1) + " / " + slides.length;
+            bar.style.width = ((index + 1) / slides.length * 100) + "%";
+            prevBtn.disabled = index === 0;
+            nextBtn.disabled = index === slides.length - 1;
+            document.querySelectorAll('.hidden-content').forEach(el => el.style.display = 'none');
+            // Scroll to top of slide on mobile change
+            slides[index].scrollTop = 0;
+        }
+
+        function toggle(id) {
+            const el = document.getElementById(id);
+            document.querySelectorAll('.hidden-content').forEach(other => {
+                if(other.id !== id) other.style.display = 'none';
+            });
+            el.style.display = (el.style.display === 'block') ? 'none' : 'block';
+        }
+
+        nextBtn.onclick = () => { if(index < slides.length - 1) { index++; update(); } };
+        prevBtn.onclick = () => { if(index > 0) { index--; update(); } };
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === "ArrowRight") nextBtn.click();
+            if (e.key === "ArrowLeft") prevBtn.click();
+        });
+
+        // Simple swipe support
+        let touchstartX = 0;
+        let touchendX = 0;
+        document.addEventListener('touchstart', e => touchstartX = e.changedTouches[0].screenX);
+        document.addEventListener('touchend', e => {
+            touchendX = e.changedTouches[0].screenX;
+            if (touchstartX - touchendX > 50) nextBtn.click();
+            if (touchendX - touchstartX > 50) prevBtn.click();
+        });
+    </script>
+</body>
+</html>
